@@ -106,6 +106,19 @@ NumericVector rcpp_get_incove(List x,
     }
     NumericVector result(total_length);
 
+    const int n = std::sqrt(static_cast<double>(x_len));
+    IntegerVector id;
+    if (!repeated){
+        // Keep the upper triangle of layer pairs, including the diagonal.
+        id = IntegerVector(n * (n + 1) / 2);
+        int k = 0;
+        for (int i = 0; i < n; i++){
+            for (int j = i; j < n; j++){
+                id[k++] = i * n + j;
+            }
+        }
+    }
+
     // calculate a coocurrence matrix
     if (ordered){
         if (repeated){
@@ -115,27 +128,12 @@ NumericVector rcpp_get_incove(List x,
                 // NumericVector x_iv = as<NumericVector>(wrap(x_i));
                 NumericMatrix x_iv1 = as<NumericMatrix>(x_i);
                 NumericVector x_iv = rcpp_get_vec(x_iv1, true, normalization);
-                if (normalization != "none"){
-                    for (int e = 0; e < x_iv.length(); e++){
-                        x_iv[e] = x_iv[e] / x_len;
-                    }
-                }
                 std::copy(x_iv.begin(), x_iv.end(), result.begin() + index);
                 // Update the index
                 index += x_iv.size();
             }
         } else {
-            IntegerVector cros_mat_id = is_cross_mat(std::sqrt(static_cast<double>(x_len)));
-
-            IntegerVector id;
-            for (int i = 0; i < std::sqrt(static_cast<double>(x_len)); i++){
-                for (int j = 0; j < std::sqrt(static_cast<double>(x_len)); j++){
-                    id.push_back(((i + 1) * (j + 1)) - 1);
-                }
-            }
-            id = sort_unique(id);
             x = x[id];
-            cros_mat_id = cros_mat_id[id];
             x_len = x.length();
             std::size_t index = 0;
 
@@ -144,11 +142,6 @@ NumericVector rcpp_get_incove(List x,
                 // NumericVector x_iv = as<NumericVector>(wrap(x_i));
                 NumericMatrix x_iv1 = as<NumericMatrix>(x_i);
                 NumericVector x_iv = rcpp_get_vec(x_iv1, true, normalization);
-                if (normalization != "none"){
-                    for (int e = 0; e < x_iv.length(); e++){
-                        x_iv[e] = x_iv[e] / x_len;
-                    }
-                }
                 std::copy(x_iv.begin(), x_iv.end(), result.begin() + index);
                 // Update the index
                 index += x_iv.size();
@@ -157,7 +150,7 @@ NumericVector rcpp_get_incove(List x,
         }
     } else {
         if (repeated){
-            IntegerVector cros_mat_id = is_cross_mat(std::sqrt(static_cast<double>(x_len)));
+            IntegerVector cros_mat_id = is_cross_mat(n);
 
             std::size_t index = 0;
             for (int i = 0; i < x_len; i++){
@@ -168,11 +161,6 @@ NumericVector rcpp_get_incove(List x,
                     x_iv = rcpp_get_vec(x_iv1, false, normalization);
                 } else {
                     x_iv = rcpp_get_vec(x_iv1, true, normalization);
-                }
-                if (normalization != "none"){
-                    for (int e = 0; e < x_iv.length(); e++){
-                        x_iv[e] = x_iv[e] / x_len;
-                    }
                 }
                 // Rcout << "The value of x_iv : " << x_iv << "\n";
 
@@ -184,17 +172,7 @@ NumericVector rcpp_get_incove(List x,
             }
             result = result[Rcpp::Range(0, index - 1)];
         } else {
-            IntegerVector cros_mat_id = is_cross_mat(std::sqrt(static_cast<double>(x_len)));
-
-            IntegerVector id;
-            for (int i = 0; i < std::sqrt(static_cast<double>(x_len)); i++){
-                for (int j = 0; j < std::sqrt(static_cast<double>(x_len)); j++){
-                    id.push_back(((i + 1) * (j + 1)) - 1);
-                }
-            }
-            // Rcout << "The value of id : " << id << "\n";
-            id = sort_unique(id);
-            // Rcout << "The value of id : " << id << "\n";
+            IntegerVector cros_mat_id = is_cross_mat(n);
 
             x = x[id];
             cros_mat_id = cros_mat_id[id];
@@ -209,11 +187,6 @@ NumericVector rcpp_get_incove(List x,
                 } else {
                     x_iv = rcpp_get_vec(x_iv1, true, normalization);
                 }
-                if (normalization != "none"){
-                    for (int e = 0; e < x_iv.length(); e++){
-                        x_iv[e] = x_iv[e] / x_len;
-                    }
-                }
                 std::copy(x_iv.begin(), x_iv.end(), result.begin() + index);
                 // Update the index
                 index += x_iv.size();
@@ -222,6 +195,10 @@ NumericVector rcpp_get_incove(List x,
         }
     }
 
+    if (normalization == "pdf"){
+        // The sum now equals the number of nonempty blocks.
+        result = get_normalized(result, normalization);
+    }
     result.attr("dim") = Dimension(1, result.size());
     return result;
 }

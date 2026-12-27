@@ -23,6 +23,10 @@ double rcpp_condent(const NumericMatrix x,
                     std::string base,
                     bool ordered){
 
+  if (!ordered){
+    stop("Conditional entropy and mutual information require ordered = TRUE.");
+  }
+
   double comp = rcpp_get_entropy(rowSums(x), base);
   double cplx = rcpp_joinent(x, base, ordered);
 
@@ -70,8 +74,8 @@ b = rcpp_get_coma(b, directions = matrix(4))
 rcpp_ent(a, base = "log2")
 rcpp_joinent(a, base = "log2", ordered = TRUE)
 rcpp_condent(a, base = "log2", ordered = TRUE)
-rcpp_mutinf(a, base = "log2", ordered = FALSE)
-rcpp_mutinf(b, base = "log2", ordered = FALSE)
-rcpp_relmutinf(a, base = "log2", ordered = FALSE)
-rcpp_relmutinf(b, base = "log2", ordered = FALSE)
+rcpp_mutinf(a, base = "log2", ordered = TRUE)
+rcpp_mutinf(b, base = "log2", ordered = TRUE)
+rcpp_relmutinf(a, base = "log2", ordered = TRUE)
+rcpp_relmutinf(b, base = "log2", ordered = TRUE)
 */

@@ -7,6 +7,7 @@ expect_equal(it_metric(get_coma(checkerboard), "relmutinf"), 1)
 expect_equal(it_metric(get_coma(homogeneous), "relmutinf"), 1)
 
 m = get_coma(checkerboard)
+expect_error(comat:::rcpp_condent(m, "log2", FALSE), "ordered = TRUE")
 for (metric in c("condent", "mutinf", "relmutinf")){
   expect_error(it_metric(m, metric, ordered = FALSE), "ordered = TRUE")
 }

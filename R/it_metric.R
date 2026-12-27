@@ -33,10 +33,6 @@
 #' it_metric(com, metric = "mutinf")
 #' it_metric(com, metric = "relmutinf")
 it_metric = function(x, metric, base = "log2", ordered = TRUE){
-  if (!ordered && metric %in% c("condent", "mutinf", "relmutinf")){
-    stop("Use ordered = TRUE for '", metric, "'.", call. = FALSE)
-  }
-
   if (metric == "ent"){
     result = rcpp_ent(x, base = base)
   } else if (metric == "joinent"){

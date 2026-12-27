@@ -1,3 +1,12 @@
+# comat 0.9.9
+
+* With three or more layers, `get_incove(repeated = FALSE)` no longer skips or double-counts layer pairs.
+* `get_incove(normalization = "pdf")` now ignores empty layer pairs so probabilities sum to one, even with two layers.
+* Fixed `it_metric()` results for independent neighbours and asymmetric matrices.
+* `ordered = TRUE` is now required for conditional entropy, both mutual information measures and `get_cocove()` with non-square matrices.
+* Custom neighbourhoods no longer swap horizontal and vertical directions.
+* `get_coma()` and `get_incoma()` are faster with four or eight neighbours.
+
 # comat 0.9.8
 
 * Small improvements to cpp code

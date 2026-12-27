@@ -23,7 +23,7 @@ double rcpp_condent(const NumericMatrix x,
                     std::string base,
                     bool ordered){
 
-  double comp = rcpp_ent(x, base);
+  double comp = rcpp_get_entropy(rowSums(x), base);
   double cplx = rcpp_joinent(x, base, ordered);
 
   double conf = cplx - comp;
@@ -35,9 +35,7 @@ double rcpp_mutinf(const NumericMatrix x,
                     bool ordered){
 
   double comp = rcpp_ent(x, base);
-  double cplx = rcpp_joinent(x, base, ordered);
-
-  double conf = cplx - comp;
+  double conf = rcpp_condent(x, base, ordered);
   double aggr = comp - conf;
   return aggr;
 }
@@ -47,8 +45,7 @@ double rcpp_relmutinf(const NumericMatrix x,
                       bool ordered){
 
   double comp = rcpp_ent(x, base);
-  double cplx = rcpp_joinent(x, base, ordered);
-  double conf = cplx - comp;
+  double conf = rcpp_condent(x, base, ordered);
   double aggr = comp - conf;
 
   double rel;

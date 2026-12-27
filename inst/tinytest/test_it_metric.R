@@ -12,3 +12,10 @@ for (metric in c("condent", "mutinf", "relmutinf")){
 }
 expect_equal(it_metric(m, "ent", ordered = FALSE), 1)
 expect_equal(it_metric(m, "joinent", ordered = FALSE), 0)
+
+# Rightward pairs are 1 -> 1 and 1 -> 2.
+right = matrix(c(0, 1), nrow = 1)
+m = get_coma(matrix(c(1, 1, 2), nrow = 1), neighbourhood = right)
+expect_equal(it_metric(m, "condent"), 1)
+expect_equal(it_metric(m, "mutinf"), 0)
+expect_equal(it_metric(m, "relmutinf"), 0)

@@ -13,10 +13,8 @@ std::vector<int> get_unique_values(const Rcpp::IntegerVector &x, bool na_omit)
 
     std::vector<int> classes(s.begin(), s.end());
 
-    if (na_omit) {
-        const int na = NA_INTEGER;
-        if (classes[0] == na)
-            classes.erase(classes.begin() + 0);
+    if (na_omit && !classes.empty() && classes.front() == NA_INTEGER) {
+        classes.erase(classes.begin());
     }
     return classes;
 }

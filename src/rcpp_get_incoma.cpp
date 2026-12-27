@@ -23,6 +23,9 @@ List rcpp_get_incoma_list(const List x,
                           List classes) {
 
   int v1_len = x.length();
+  if (v1_len == 0){
+    stop("Supply at least one layer in `x`.");
+  }
   List mat_list(v1_len * v1_len);
 
   int loop = 0;

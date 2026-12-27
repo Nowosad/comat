@@ -41,6 +41,11 @@ t6 = structure(c(4L, 3L, 3L, 6L),
 expect_equivalent(r6, t6)
 
 expect_error(get_coma(raster_x, classes = c(1, 1, 2)), "unique within each layer")
+expect_error(get_coma(raster_x, classes = integer()), "at least one class")
+
+missing_layer = matrix(NA_integer_, 2, 2)
+expect_equal(unname(get_coma(missing_layer, classes = 1:2)), matrix(0L, 2, 2))
+expect_equal(get_coma(missing_layer, classes = c(1, NA))[2, 2], 8L)
 
 # dput(landscapemetrics::get_adjacencies(x, 4)[[1]])
 # dput(landscapemetrics:::rcpp_get_coocurrence_vector(as.matrix(x), as.matrix(4)))

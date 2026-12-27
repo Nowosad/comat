@@ -47,3 +47,6 @@ for (ordered in c(TRUE, FALSE)) {
 
 empty = get_incoma(list(matrix(1), matrix(2)))
 expect_equal(get_incove(empty, normalization = "pdf"), matrix(0, 1, 4))
+
+expect_error(get_incoma(list()), "at least one layer")
+expect_error(get_incoma(list(matrix(1), matrix(NA_integer_))), "at least one class")

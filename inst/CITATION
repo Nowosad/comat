@@ -1,14 +1,24 @@
-citHeader("To cite comat in publications, please use:")
+citHeader("To cite the comat package and the integrated co-occurrence matrix method, use the following references.")
+
+date <- c(meta[["Date/Publication"]], meta[["Date"]], meta[["Packaged"]],
+          format(Sys.Date(), "%Y"))[1L]
+
+bibentry(bibtype = "Manual",
+  author = person("Jakub", "Nowosad", comment = c(ORCID = "0000-0002-1057-3721")),
+  title = paste0(meta$Package, ": ", meta$Title),
+  year = substr(date, 1L, 4L),
+  note = paste("R package version", meta$Version),
+  doi = "10.32614/CRAN.package.comat",
+  url = meta$URL
+)
 
 bibentry(bibtype = "Article",
-  author = c(person("Jakub", "Nowosad"), person("Tomasz", "Stepinski")),
+  author = c(person("Jakub", "Nowosad"), person(c("Tomasz", "F."), "Stepinski")),
   title = "Pattern-based identification and mapping of landscape types using multi-thematic data",
   journal = "International Journal of Geographical Information Science",
-  #volume = "36",
-  #pages = "26-43",
-  year  = "2021",
-  publisher = "Taylor & Francis",
-  doi = "10.1080/13658816.2021.1893324",
-  #url = "https://doi.org/10.1016/j.apgeog.2020.102239",
-  textVersion = "Nowosad J, Stepinski TF (2021) Pattern-based identification and mapping of landscape types using multi-thematic data, International Journal of Geographical Information Science, DOI: 10.1080/13658816.2021.1893324"
+  year = "2021",
+  volume = "35",
+  number = "8",
+  pages = "1634-1649",
+  doi = "10.1080/13658816.2021.1893324"
 )

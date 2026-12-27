@@ -9,9 +9,11 @@ get_cocove(x, ordered = TRUE, normalization = "none")
 \arguments{
 \item{x}{A matrix - an output of the \code{\link[=get_cocoma]{get_cocoma()}} function}
 
-\item{ordered}{The type of pairs considered.
-Either "ordered" (TRUE) or "unordered" (FALSE).
-The default is TRUE.}
+\item{ordered}{If \code{TRUE} (the default), keep all pairs.
+If \code{FALSE}, \code{x} must be square and corresponding rows and columns should
+represent equivalent categories in the same order.
+Pairs are matched by position, ignoring row and column names.
+The function combines reversed pairs and halves all counts, including the diagonal.}
 
 \item{normalization}{Should the output vector be normalized?
 Either "none" or "pdf".

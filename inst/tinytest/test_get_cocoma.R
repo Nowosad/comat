@@ -14,6 +14,13 @@ t2 = matrix(c(3, 0, 2, 3, 2, 1, 1, 1, 1, 0, 1, 2, 1, 1, 5), nrow = 1)
 
 expect_equivalent(r2, t2)
 
+expect_error(get_cocove(r1, ordered = FALSE), "square matrix")
+expect_error(get_cocove(t(r1), ordered = FALSE), "square matrix")
+
+m = matrix(1:4, nrow = 2, dimnames = list(c("1", "2"), c("10", "20")))
+expect_silent(get_cocove(m, ordered = FALSE))
+expect_equal(get_cocove(m, ordered = FALSE), matrix(c(0.5, 2.5, 2), nrow = 1))
+
 data(raster_x_na, package = "comat")
 data(raster_w_na, package = "comat")
 

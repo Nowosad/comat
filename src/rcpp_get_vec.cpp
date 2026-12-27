@@ -12,7 +12,9 @@ NumericVector rcpp_get_vec(NumericMatrix x,
         NumericMatrix x2 = clone(x);
         result = as<NumericVector>(wrap(x2));
     } else {
-        // get a coocurence matrix dimension (it is equal to nrow and ncol)
+        if (x.nrow() != x.ncol()){
+            stop("Unordered pairs require a square matrix.");
+        }
         int num_e = x.ncol() - 1;
         // Unique combinations number
         int uc = triangular_index(num_e, num_e) + 1;
@@ -24,8 +26,7 @@ NumericVector rcpp_get_vec(NumericMatrix x,
                 hist(triangular_index(i, j)) += x(i, j);
             }
         }
-        // every value of neighborhood was calculated twice, therefore divide by 2
-        // return a coocurrence vector
+        // Halve each unordered count, including diagonal entries.
         result = as<NumericVector>(wrap(hist / 2));
     }
     // normalize the output vector

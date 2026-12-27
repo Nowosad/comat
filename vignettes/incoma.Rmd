@@ -92,7 +92,7 @@ This new form is called an integrated co-occurrence vector (*incove*), and can b
 
 ```{r}
 my_incoma = get_incoma(list(raster_x, raster_y))
-get_wecove(my_incoma, normalization = "pdf")
+get_incove(my_incoma, normalization = "pdf")
 ```
 
 ## References

@@ -26,6 +26,10 @@ NumericMatrix rcpp_get_wecoma_internal(const IntegerMatrix& x,
                               const std::string fun,
                               const std::string na_action) {
 
+    if (x.nrow() != w.nrow() || x.ncol() != w.ncol()){
+        stop("`x` and `w` must have the same dimensions.");
+    }
+
     const unsigned ncols = x.ncol();
     const unsigned nrows = x.nrow();
 

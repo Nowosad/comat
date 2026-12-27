@@ -21,6 +21,10 @@ IntegerMatrix rcpp_get_cocoma_internal(const IntegerMatrix x,
                               std::vector<int> classes_x,
                               std::vector<int> classes_y) {
 
+    if (x.nrow() != y.nrow() || x.ncol() != y.ncol()){
+        stop("All input matrices must have the same dimensions.");
+    }
+
     const unsigned ncols = x.ncol();
     const unsigned nrows = x.nrow();
 

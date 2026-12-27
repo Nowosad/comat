@@ -19,6 +19,11 @@ Useful links:
 \author{
 \strong{Maintainer}: Jakub Nowosad \email{nowosad.jakub@gmail.com} (\href{https://orcid.org/0000-0002-1057-3721}{ORCID})
 
+Authors:
+\itemize{
+  \item Jakub Nowosad \email{nowosad.jakub@gmail.com} (\href{https://orcid.org/0000-0002-1057-3721}{ORCID})
+}
+
 Other contributors:
 \itemize{
   \item Maximillian H.K. Hesselbarth \email{maximilian.hesselbarth@uni-goettingen.de} (Co-author of underlying C++ code for get_class_index_map(), get_unique_values(), and rcpp_get_coma() functions) [contributor]

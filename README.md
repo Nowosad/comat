@@ -5,17 +5,14 @@
 
 <!-- badges: start -->
 
-[![Codecov test
-coverage](https://codecov.io/gh/Nowosad/comat/branch/master/graph/badge.svg)](https://app.codecov.io/gh/Nowosad/comat?branch=master)
-[![CRAN
-status](https://www.r-pkg.org/badges/version/comat)](https://CRAN.R-project.org/package=comat)
-[![CRAN RStudio mirror
-downloads](http://cranlogs.r-pkg.org/badges/comat)](https://cran.r-project.org/package=comat)
+[![R-CMD-check](https://github.com/Nowosad/comat/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/Nowosad/comat/actions/workflows/R-CMD-check.yaml)
+[![Codecov test coverage](https://codecov.io/gh/Nowosad/comat/branch/master/graph/badge.svg)](https://app.codecov.io/gh/Nowosad/comat?branch=master)
+[![CRAN status](https://www.r-pkg.org/badges/version/comat)](https://CRAN.R-project.org/package=comat)
+[![CRAN downloads](https://cranlogs.r-pkg.org/badges/comat)](https://CRAN.R-project.org/package=comat)
 <!-- badges: end -->
 
-The goal of **comat** is to create co-occurrence matrices based on
-spatial data, including a weighted co-occurrence matrix (*wecoma*) and
-an integrated co-occurrence matrix (*incoma*).
+**comat** creates co-occurrence matrices and vectors from categorical raster data.
+It supports single-layer, multi-layer and weighted analyses, as well as information-theoretic measures of spatial patterns.
 
 ## Installation
 
@@ -34,61 +31,51 @@ You can install the development version from
 remotes::install_github("Nowosad/comat")
 ```
 
-## Example
+## Examples
 
-This is a basic example which shows you how to create a weighted
-co-occurrence matrix (*wecoma*) based on two simple rasters (for
-simplicity presented as matrices). The first one `raster_x` represents
-some categories, and the second one `raster_w` represents weights.
+By default, `get_coma()` counts pairs of cells that share an edge.
 
 ``` r
 library(comat)
-library(raster)
-#> Loading required package: sp
-data(raster_x, package = "comat")
-data(raster_w, package = "comat")
+data(raster_x)
 raster_x
 #>      [,1] [,2] [,3]
 #> [1,]    1    1    3
 #> [2,]    1    3    3
 #> [3,]    2    2    3
+
+com = get_coma(raster_x)
+com
+#>   1 2 3
+#> 1 4 1 3
+#> 2 1 2 2
+#> 3 3 2 6
+```
+
+Rows represent the focal cell’s category and columns represent its neighbour’s category.
+For example, `com[1, 3]` is 3 because three edges connect categories 1 and 3.
+
+Mutual information measures how much knowing a cell’s category tells us about its neighbour’s category.
+
+``` r
+it_metric(com, metric = "mutinf")
+#> [1] 0.07216139
+```
+
+To weight each pair by the mean of the two cells’ weights, use `get_wecoma()`.
+
+``` r
+data(raster_w)
 raster_w
 #>      [,1] [,2] [,3]
 #> [1,]    2    2    9
 #> [2,]    6    4    9
 #> [3,]    4    8    9
-```
-
-The `get_wecoma()` function can be next used to create a weighted
-co-occurrence matrix.
-
-``` r
-get_wecoma(
-  raster_x,
-  raster_w,
-  neighbourhood = 4
-)
+get_wecoma(raster_x, raster_w)
 #>      1    2    3
 #> 1 12.0  5.0 13.5
 #> 2  5.0 12.0 14.5
 #> 3 13.5 14.5 49.0
-```
-
-This function allows for some parametrization using additional
-arguments, e.g.:
-
-``` r
-get_wecoma(
-  raster_x,
-  raster_w,
-  neighbourhood = 4,
-  fun = "focal",
-  na_action = "keep"
-)
-#>    1  2  3
-#> 1 12  6 10
-#> 2  4 12 16
-#> 3 17 13 49
 ```
 
 ## Documentation

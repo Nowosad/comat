@@ -15,9 +15,10 @@ it_metric(x, metric, base = "log2", ordered = TRUE)
 The default is "log2", which compute entropy in "bits".
 "log" and "log10" can be also used.}
 
-\item{ordered}{The type of pairs considered.
-Either "ordered" (TRUE) or "unordered" (FALSE).
-The default is TRUE.}
+\item{ordered}{Whether to distinguish a pair from its reverse (default \code{TRUE}).
+With \code{FALSE}, \code{"joinent"} measures the entropy of unordered pairs.
+This setting has no effect on \code{"ent"}.
+All other metrics require \code{ordered = TRUE}.}
 }
 \value{
 A single numeric value.

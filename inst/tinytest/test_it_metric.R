@@ -5,3 +5,10 @@ homogeneous = matrix(1, nrow = 2, ncol = 2)
 expect_equal(it_metric(get_coma(stripes), "relmutinf"), 0)
 expect_equal(it_metric(get_coma(checkerboard), "relmutinf"), 1)
 expect_equal(it_metric(get_coma(homogeneous), "relmutinf"), 1)
+
+m = get_coma(checkerboard)
+for (metric in c("condent", "mutinf", "relmutinf")){
+  expect_error(it_metric(m, metric, ordered = FALSE), "ordered = TRUE")
+}
+expect_equal(it_metric(m, "ent", ordered = FALSE), 1)
+expect_equal(it_metric(m, "joinent", ordered = FALSE), 0)

@@ -7,9 +7,10 @@
 #' @param base The unit in which entropy is measured.
 #' The default is "log2", which compute entropy in "bits".
 #' "log" and "log10" can be also used.
-#' @param ordered The type of pairs considered.
-#' Either "ordered" (TRUE) or "unordered" (FALSE).
-#' The default is TRUE.
+#' @param ordered Whether to distinguish a pair from its reverse (default `TRUE`).
+#' With `FALSE`, `"joinent"` measures the entropy of unordered pairs.
+#' This setting has no effect on `"ent"`.
+#' All other metrics require `ordered = TRUE`.
 #'
 #' @return A single numeric value.
 #' By convention, `"relmutinf"` returns 1 when marginal entropy is zero.
@@ -32,6 +33,10 @@
 #' it_metric(com, metric = "mutinf")
 #' it_metric(com, metric = "relmutinf")
 it_metric = function(x, metric, base = "log2", ordered = TRUE){
+  if (!ordered && metric %in% c("condent", "mutinf", "relmutinf")){
+    stop("Use ordered = TRUE for '", metric, "'.", call. = FALSE)
+  }
+
   if (metric == "ent"){
     result = rcpp_ent(x, base = base)
   } else if (metric == "joinent"){

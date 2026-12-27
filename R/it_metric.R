@@ -11,7 +11,8 @@
 #' Either "ordered" (TRUE) or "unordered" (FALSE).
 #' The default is TRUE.
 #'
-#' @return A single numeric value
+#' @return A single numeric value.
+#' By convention, `"relmutinf"` returns 1 when marginal entropy is zero.
 #' @export
 #'
 #' @references

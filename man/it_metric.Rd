@@ -20,7 +20,8 @@ Either "ordered" (TRUE) or "unordered" (FALSE).
 The default is TRUE.}
 }
 \value{
-A single numeric value
+A single numeric value.
+By convention, \code{"relmutinf"} returns 1 when marginal entropy is zero.
 }
 \description{
 Calculates a selected Information Theory-based metric based on a provided co-occurrence matrix

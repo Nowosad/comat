@@ -52,7 +52,7 @@ double rcpp_relmutinf(const NumericMatrix x,
   double aggr = comp - conf;
 
   double rel;
-  if (aggr == 0){
+  if (comp == 0){
     rel = 1;
   } else {
     rel = aggr / comp;

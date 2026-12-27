@@ -96,12 +96,15 @@ IntegerVector rcpp_cell_from_xy(arma::imat x, IntegerMatrix y) {
 IntegerMatrix create_neighborhood(const arma::imat& directions){
     if (directions.n_elem == 1){
         int x = directions(0);
+        if (x != 4 && x != 8){
+            stop("`neighbourhood` must be 4, 8, or a neighbourhood matrix.");
+        }
         IntegerVector x_id(x);
         IntegerVector y_id(x);
         if (x == 4){
             x_id = IntegerVector::create(0, -1, 1, 0);
             y_id = IntegerVector::create(-1, 0, 0, 1);
-        } else if (x == 8){
+        } else {
             x_id = IntegerVector::create(-1, 0, 1, -1, 1, -1, 0, 1);
             y_id = IntegerVector::create(-1, -1, -1, 0, 0, 1, 1, 1);
         }
@@ -111,15 +114,19 @@ IntegerMatrix create_neighborhood(const arma::imat& directions){
         return neigh_coords;
     } else {
         IntegerVector center_position = as<IntegerVector>(wrap(find(directions == 0)));
+        if (center_position.size() == 0){
+            stop("The neighbourhood matrix must contain a focal cell marked with 0.");
+        }
         IntegerMatrix center_coords = rcpp_xy_from_matrix(directions, center_position);
 
         IntegerVector neigh_position = as<IntegerVector>(wrap(find(directions == 1)));
         IntegerMatrix neigh_coords = rcpp_xy_from_matrix(directions, neigh_position);
 
-        neigh_coords(_,0) = neigh_coords(_,0) - center_coords(0, 0);
-        neigh_coords(_,1) = neigh_coords(_,1) - center_coords(0, 1);
-
-        return neigh_coords;
+        // Matrix coordinates are (row, column), but offsets are (column, row).
+        IntegerMatrix offsets(neigh_coords.nrow(), 2);
+        offsets(_, 0) = neigh_coords(_, 1) - center_coords(0, 1);
+        offsets(_, 1) = neigh_coords(_, 0) - center_coords(0, 0);
+        return offsets;
     }
 }
 

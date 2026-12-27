@@ -50,3 +50,10 @@ expect_equal(get_incove(empty, normalization = "pdf"), matrix(0, 1, 4))
 
 expect_error(get_incoma(list()), "at least one layer")
 expect_error(get_incoma(list(matrix(1), matrix(NA_integer_))), "at least one class")
+
+# With rightward neighbours, BA need not be the transpose of AB.
+a = matrix(c(1, 1, 2), nrow = 1)
+b = matrix(c(1, 2, 2), nrow = 1)
+right = matrix(c(0, 1), nrow = 1)
+m = get_incoma(list(a, b), right)
+expect_equal(m[3:4, 1:2], get_cocoma(b, a, right))

@@ -33,6 +33,10 @@ List rcpp_get_incoma_list(const List x,
     for (int j = 0; j < v1_len; j++){
       if (i == j){
         mat_list[loop] = rcpp_get_coma_internal(x[i], directions, classes[i]);
+      } else if (i > j && directions.n_elem == 1){
+        // Standard neighbourhoods are symmetric, so reuse the opposite block.
+        IntegerMatrix block = mat_list[j * v1_len + i];
+        mat_list[loop] = Rcpp::transpose(block);
       } else {
         mat_list[loop] = rcpp_get_cocoma_internal(x[i], x[j], directions, classes[i], classes[j]);
       }

@@ -40,6 +40,8 @@ t6 = structure(c(4L, 3L, 3L, 6L),
 
 expect_equivalent(r6, t6)
 
+expect_error(get_coma(raster_x, classes = c(1, 1, 2)), "unique within each layer")
+
 # dput(landscapemetrics::get_adjacencies(x, 4)[[1]])
 # dput(landscapemetrics:::rcpp_get_coocurrence_vector(as.matrix(x), as.matrix(4)))
 # dput(landscapemetrics:::rcpp_get_coocurrence_vector(as.matrix(x), as.matrix(4), ordered = FALSE))

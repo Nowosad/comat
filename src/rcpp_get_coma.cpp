@@ -25,7 +25,9 @@ IntegerMatrix rcpp_get_coma_internal(const IntegerMatrix& x,
 
     // create neighbors coordinates
     IntegerMatrix neigh_coords = create_neighborhood(directions);
-    int neigh_len = neigh_coords.nrow();
+    // The first half of the standard offsets contains one direction per pair.
+    const bool mirror = directions.n_elem == 1;
+    const int neigh_len = mirror ? neigh_coords.nrow() / 2 : neigh_coords.nrow();
 
     for (unsigned col = 0; col < ncols; col++) {
         for (unsigned row = 0; row < nrows; row++) {
@@ -54,6 +56,9 @@ IntegerMatrix rcpp_get_coma_internal(const IntegerMatrix& x,
                         continue;
                     unsigned neig_class = neigh_it->second;
                     cooc_mat[focal_class][neig_class]++;
+                    if (mirror) {
+                        cooc_mat[neig_class][focal_class]++;
+                    }
                 }
             }
         }
